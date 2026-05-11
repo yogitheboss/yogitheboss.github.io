@@ -63,62 +63,62 @@ export class Navigation extends Component {
     }
 
     initNavigation() {
+        const navbar = $('.navbar');
+        const navLinks = $$('.navbar ul li a');
+
+        // Cache layout values once; refresh only on resize to avoid forced reflows on scroll
+        let navbarHeight = navbar.offsetHeight;
+        let sectionCache = [];
+
+        function cacheSectionPositions() {
+            navbarHeight = navbar.offsetHeight;
+            sectionCache = $$('section[id]').map(s => ({
+                id: s.getAttribute('id'),
+                top: s.offsetTop,
+                height: s.offsetHeight,
+            }));
+        }
+
+        cacheSectionPositions();
+        window.addEventListener('resize', cacheSectionPositions, { passive: true });
+
         // Smooth scroll for navigation links
         $$('.nav-links a').forEach(anchor => {
             anchor.addEventListener('click', (e) => {
                 e.preventDefault();
                 const targetId = anchor.getAttribute('href');
-                const navbarHeight = $('.navbar').offsetHeight;
-                
-                // Immediately update active state on click
-                $$('.nav-links a').forEach(link => {
-                    link.classList.remove('active');
-                });
+
+                $$('.nav-links a').forEach(link => link.classList.remove('active'));
                 anchor.classList.add('active');
-                
+
                 scrollToElement(targetId, navbarHeight);
-                
-                // Close mobile menu if open
-                const navLinks = $('.nav-links');
-                if (navLinks.classList.contains('active')) {
+
+                const navLinksEl = $('.nav-links');
+                if (navLinksEl.classList.contains('active')) {
                     this.toggleMenu();
                 }
             });
         });
 
-        // Highlight active nav link on scroll
+        // Highlight active nav link on scroll — reads only from cache, no layout queries
         const highlightNavLink = debounce(() => {
-            const sections = $$('section[id]');
-            const navLinks = $$('.navbar ul li a');
             const scrollY = window.pageYOffset;
-            const navbarHeight = $('.navbar').offsetHeight;
 
-            // If we're at the top of the page, remove all active states
             if (scrollY < 100) {
-                navLinks.forEach(link => {
-                    link.classList.remove('active');
-                });
+                navLinks.forEach(link => link.classList.remove('active'));
                 return;
             }
 
-            // Find which section is currently in view
             let currentSection = null;
-            sections.forEach(section => {
-                const sectionHeight = section.offsetHeight;
-                const sectionTop = section.offsetTop - navbarHeight - 100;
-                const sectionId = section.getAttribute('id');
-
-                if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
-                    currentSection = sectionId;
+            for (const { id, top, height } of sectionCache) {
+                const sectionTop = top - navbarHeight - 100;
+                if (scrollY >= sectionTop && scrollY < sectionTop + height) {
+                    currentSection = id;
                 }
-            });
+            }
 
-            // Update active states based on current section
             navLinks.forEach(link => {
-                link.classList.remove('active');
-                if (currentSection && link.getAttribute('href') === `#${currentSection}`) {
-                    link.classList.add('active');
-                }
+                link.classList.toggle('active', currentSection !== null && link.getAttribute('href') === `#${currentSection}`);
             });
         }, 100);
 

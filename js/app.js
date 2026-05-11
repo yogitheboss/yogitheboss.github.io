@@ -87,10 +87,14 @@ class App {
         scrollProgress.className = 'scroll-progress';
         document.body.appendChild(scrollProgress);
 
+        // Cache scrollable height; recompute only on resize to avoid forced reflows on scroll
+        let scrollable = document.documentElement.scrollHeight - window.innerHeight;
+        window.addEventListener('resize', () => {
+            scrollable = document.documentElement.scrollHeight - window.innerHeight;
+        }, { passive: true });
+
         window.addEventListener('scroll', () => {
-            const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-            const scrolled = window.scrollY;
-            scrollProgress.style.transform = `scaleX(${scrolled / scrollable})`;
+            scrollProgress.style.transform = `scaleX(${window.scrollY / scrollable})`;
         }, { passive: true });
     }
 }
