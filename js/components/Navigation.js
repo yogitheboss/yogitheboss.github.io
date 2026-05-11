@@ -12,7 +12,7 @@ export class Navigation extends Component {
     render() {
         return h('header', { className: 'heading' },
             h('nav', { className: 'navbar' },
-                h('img', { className: 'logo', src: './assets/logo.svg', alt: 'logo' }),
+                h('img', { className: 'logo', src: './assets/logo.svg', alt: 'logo', width: '40', height: '40' }),
                 h('div', { className: 'menu_icon', onclick: 'toggleMenu()' },
                     h('div', { className: 'burger' },
                         h('div', { className: 'line line1' }),
@@ -122,7 +122,7 @@ export class Navigation extends Component {
             });
         }, 100);
 
-        window.addEventListener('scroll', highlightNavLink);
+        window.addEventListener('scroll', highlightNavLink, { passive: true });
     }
 
     initMobileMenu() {
@@ -174,7 +174,7 @@ export class Navigation extends Component {
             }
 
             lastScroll = currentScroll;
-        });
+        }, { passive: true });
     }
 }
 

@@ -91,7 +91,7 @@ class App {
             const scrollable = document.documentElement.scrollHeight - window.innerHeight;
             const scrolled = window.scrollY;
             scrollProgress.style.transform = `scaleX(${scrolled / scrollable})`;
-        });
+        }, { passive: true });
     }
 }
 

@@ -17,7 +17,7 @@ export class Experience extends Component {
                 h('div', { className: 'exp-card', key: exp.company },
                     exp.image ? h('div', { className: 'company-image-wrapper' },
                         h('a', { href: exp.projectUrl || '#', target: '_blank', className: 'company-image-link' },
-                            h('img', { src: exp.image, alt: exp.company, className: 'company-image' })
+                            h('img', { src: exp.image, alt: exp.company, className: 'company-image', width: '80', height: '80', loading: 'lazy' })
                         )
                     ) : null,
                     h('div', { className: 'exp-content' },
