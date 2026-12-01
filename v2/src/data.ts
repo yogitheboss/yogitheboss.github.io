@@ -19,9 +19,9 @@ export const experience = [
     href: 'https://thanq.page/',
     date: 'Present',
     points: [
-      'Building ThanQ, a tipping platform for service workers',
-      'Implementing the ThanQ points system that rewards workers',
-      'Shipping scalable features across the tipping ecosystem',
+      'Building The Golf Mill: customer booking app, admin panel and API for an indoor golf venue',
+      'Shipped memberships, food orders, QR check-in, GST invoicing and a WhatsApp inbox for staff',
+      'Building ThanQ, a tipping platform for service workers, and its points system that rewards them',
     ],
   },
   {
