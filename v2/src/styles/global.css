@@ -457,6 +457,7 @@ em {
 }
 
 .card {
+  position: relative;
   display: flex;
   flex-direction: column;
   width: min(78vw, 26rem);
@@ -506,6 +507,85 @@ em {
 .card-title {
   margin-block: 0.5rem;
   font: 400 clamp(1.75rem, 3vw, 2.4rem) / 1.1 var(--serif);
+}
+
+/* Stretch the title link over the whole card; screenshots sit above it. */
+.card-title::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.card-shots {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  grid-auto-rows: 1fr;
+  gap: 0.5rem;
+}
+
+.card-shots > :first-child {
+  grid-row: span 2;
+}
+
+.card-shots > :only-child {
+  grid-column: 1 / -1;
+}
+
+.card-shot {
+  position: relative;
+  z-index: 1;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  background: var(--line);
+  cursor: zoom-in;
+}
+
+.card-shot:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.card-shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  transition: transform 0.5s var(--ease);
+}
+
+.card-shot:hover img {
+  transform: scale(1.04);
+}
+
+.zoom {
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-out;
+}
+
+.zoom::backdrop {
+  background: rgb(0 0 0 / 0.85);
+}
+
+/* Fixed box + contain on both layers keeps thumb and full image aligned. */
+.zoom img {
+  width: 94vw;
+  height: 90svh;
+  object-fit: contain;
+  background: center / contain no-repeat;
+}
+
+/* Stop the pinned scroll track moving behind the open lightbox. */
+html:has(.zoom[open]) {
+  overflow: hidden;
 }
 
 .card-desc {
@@ -636,4 +716,88 @@ em {
   border-top: 1px solid var(--line);
   color: var(--muted);
   font-size: 0.8rem;
+}
+
+/* ---------- Shelf page (/shelf/) ---------- */
+
+.shelf-back {
+  color: var(--muted);
+  font-size: 0.85rem;
+  transition: color 0.3s;
+}
+
+.shelf-back:hover {
+  color: var(--fg);
+}
+
+.shelf {
+  padding-block: 10rem 6rem;
+}
+
+.shelf h1 {
+  margin-top: 1.5rem;
+  font: 400 clamp(3rem, 8vw, 6.5rem) / 0.95 var(--serif);
+  letter-spacing: -0.02em;
+}
+
+.shelf-intro {
+  max-width: 34rem;
+  margin-top: 1.5rem;
+  color: var(--muted);
+}
+
+.shelf-group {
+  margin-top: 6rem;
+}
+
+.shelf-group h2 {
+  margin-bottom: 1rem;
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+}
+
+.shelf-group li {
+  display: grid;
+  grid-template-columns: 9rem 1fr auto;
+  align-items: baseline;
+  gap: 0.25rem 1.5rem;
+  padding-block: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.shelf-kind {
+  color: var(--accent);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.shelf-title {
+  font: 400 clamp(1.25rem, 2.2vw, 1.6rem) / 1.25 var(--serif);
+}
+
+.shelf-title a {
+  transition: color 0.3s;
+}
+
+.shelf-title a:hover {
+  color: var(--accent);
+}
+
+.shelf-by,
+.shelf-note {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.shelf-note {
+  grid-column: 2 / -1;
+}
+
+@media (max-width: 640px) {
+  .shelf-group li {
+    grid-template-columns: 1fr;
+  }
+  .shelf-note {
+    grid-column: auto;
+  }
 }

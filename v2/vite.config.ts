@@ -10,4 +10,13 @@ export default defineConfig({
       '@': path.resolve(import.meta.dirname, './src'),
     },
   },
+  // Two pages: the portfolio, and /shelf/ which only loads when someone clicks through.
+  build: {
+    rolldownOptions: {
+      input: {
+        main: path.resolve(import.meta.dirname, 'index.html'),
+        shelf: path.resolve(import.meta.dirname, 'shelf/index.html'),
+      },
+    },
+  },
 })

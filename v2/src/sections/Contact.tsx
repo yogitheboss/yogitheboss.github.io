@@ -16,6 +16,7 @@ export function Contact() {
             {s.label} ↗
           </a>
         ))}
+        <a href="/shelf/">What I'm up to →</a>
         <a href={profile.resume} target="_blank" rel="noreferrer" className="primary">
           Résumé ↗
         </a>

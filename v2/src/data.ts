@@ -49,23 +49,49 @@ export const experience = [
   },
 ]
 
+// src = small card thumbnail; full = original, fetched only when zoomed.
+export type Shot = { src: string; full?: string; alt: string }
+
 type Project = {
   title: string
   tag: string
   description: string
   href: string
   video?: string
-  image?: string
+  shots?: Shot[]
   youtube?: string
 }
 
 export const projects: Project[] = [
   {
+    title: 'The Golf Mill',
+    tag: 'Product · Next.js + Express',
+    description: 'Golf bay booking: landing site, customer app and admin panel.',
+    href: 'https://thegolfmill.in/',
+    shots: [
+      {
+        src: '/images/golfmill-landing.jpg',
+        full: '/images/golfmill-landing-full.jpg',
+        alt: 'The Golf Mill landing page',
+      },
+      {
+        src: '/images/golfmill-app.jpg',
+        full: '/images/golfmill-app.png',
+        alt: 'The Golf Mill booking app: customer home',
+      },
+      {
+        src: '/images/golfmill-admin.jpg',
+        full: '/images/golfmill-admin.png',
+        alt: 'The Golf Mill admin panel: booking management',
+      },
+    ],
+  },
+  {
     title: 'ThanQ',
     tag: 'Product · Frontend + API',
     description: 'Tipping and rewards platform for service workers.',
     href: 'https://thanq.page/',
-    image: '/images/thanq.jpg',
+    shots: [{ src: '/images/thanq.jpg', alt: 'ThanQ' }],
   },
   {
     title: 'Code For Community',
@@ -92,6 +118,46 @@ export const skills = [
   { group: 'Frontend', items: ['React', 'Next.js', 'TypeScript', 'JavaScript', 'Redux', 'Tailwind'] },
   { group: 'Backend', items: ['Node.js', 'Express', 'MongoDB', 'PostgreSQL', 'MySQL'] },
   { group: 'Tools', items: ['Git', 'Docker', 'Linux', 'LaTeX'] },
+]
+
+// Hardcoded for now. When StudyNest is wired up, have its API return this same shape
+// and swap this array for a fetch in src/shelf.tsx.
+export type ShelfItem = {
+  title: string
+  by: string
+  kind: 'Book' | 'Movie' | 'Tech article' | 'Article' | 'Paper'
+  status: 'now' | 'next' | 'done'
+  href?: string
+  note?: string
+}
+
+// Placeholder entries: replace with your own.
+export const shelf: ShelfItem[] = [
+  { title: 'Designing Data-Intensive Applications', by: 'Martin Kleppmann', kind: 'Book', status: 'now' },
+  {
+    title: 'How to Do Great Work',
+    by: 'Paul Graham',
+    kind: 'Article',
+    status: 'now',
+    href: 'https://paulgraham.com/greatwork.html',
+  },
+  { title: 'The Pragmatic Programmer', by: 'Andrew Hunt & David Thomas', kind: 'Book', status: 'next' },
+  {
+    title: 'Attention Is All You Need',
+    by: 'Vaswani et al.',
+    kind: 'Paper',
+    status: 'done',
+    href: 'https://arxiv.org/abs/1706.03762',
+    note: 'The transformer paper. Worth reading once you have used LLMs for a while.',
+  },
+  {
+    title: 'A Complete Guide to useEffect',
+    by: 'Dan Abramov',
+    kind: 'Tech article',
+    status: 'done',
+    href: 'https://overreacted.io/a-complete-guide-to-useeffect/',
+  },
+  { title: 'Interstellar', by: 'Christopher Nolan', kind: 'Movie', status: 'done' },
 ]
 
 export const chapters = [
