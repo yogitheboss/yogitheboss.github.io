@@ -49,6 +49,7 @@ function Shelf() {
                       </p>
                       <span className="shelf-by">{it.by}</span>
                       {it.note && <p className="shelf-note">{it.note}</p>}
+                      {it.image && <img className="shelf-img" src={it.image} alt="" loading="lazy" decoding="async" />}
                     </li>
                   ))}
                 </ul>

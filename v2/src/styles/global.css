@@ -789,15 +789,23 @@ html:has(.zoom[open]) {
   font-size: 0.9rem;
 }
 
-.shelf-note {
+.shelf-note,
+.shelf-img {
   grid-column: 2 / -1;
+}
+
+.shelf-img {
+  width: min(100%, 18rem);
+  margin-top: 0.75rem;
+  border-radius: 0.75rem;
 }
 
 @media (max-width: 640px) {
   .shelf-group li {
     grid-template-columns: 1fr;
   }
-  .shelf-note {
+  .shelf-note,
+  .shelf-img {
     grid-column: auto;
   }
 }

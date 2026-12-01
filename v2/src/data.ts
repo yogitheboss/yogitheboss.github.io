@@ -65,8 +65,8 @@ type Project = {
 export const projects: Project[] = [
   {
     title: 'The Golf Mill',
-    tag: 'Product · Next.js + Express',
-    description: 'Golf bay booking: landing site, customer app and admin panel.',
+    tag: 'Product · Next.js + Express + MongoDB',
+    description: 'Indoor golf booking: customer app and an admin panel for memberships, food orders, QR check-in and invoices.',
     href: 'https://thegolfmill.in/',
     shots: [
       {
@@ -129,35 +129,30 @@ export type ShelfItem = {
   status: 'now' | 'next' | 'done'
   href?: string
   note?: string
+  image?: string
 }
 
-// Placeholder entries: replace with your own.
 export const shelf: ShelfItem[] = [
-  { title: 'Designing Data-Intensive Applications', by: 'Martin Kleppmann', kind: 'Book', status: 'now' },
   {
-    title: 'How to Do Great Work',
-    by: 'Paul Graham',
-    kind: 'Article',
-    status: 'now',
-    href: 'https://paulgraham.com/greatwork.html',
+    title: 'Lubber Pandhu',
+    by: 'Tamizharasan Pachamuthu',
+    kind: 'Movie',
+    status: 'done',
+    image: '/images/lubber-pandhu.jpg',
   },
-  { title: 'The Pragmatic Programmer', by: 'Andrew Hunt & David Thomas', kind: 'Book', status: 'next' },
+  { title: 'Weapons', by: 'Zach Cregger', kind: 'Movie', status: 'done' },
+  { title: 'Palthu Janwar', by: 'Sangeeth P. Rajan', kind: 'Movie', status: 'done' },
+  { title: 'Manjummel Boys', by: 'Chidambaram', kind: 'Movie', status: 'done' },
+  { title: 'The Storyteller', by: 'Ananth Mahadevan', kind: 'Movie', status: 'done' },
+  { title: 'Ratatouille', by: 'Brad Bird', kind: 'Movie', status: 'done' },
+  { title: 'Thunderbolts*', by: 'Jake Schreier', kind: 'Movie', status: 'done' },
   {
-    title: 'Attention Is All You Need',
-    by: 'Vaswani et al.',
+    title: 'MeMo: Memory as a Model',
+    by: 'Quek et al.',
     kind: 'Paper',
     status: 'done',
-    href: 'https://arxiv.org/abs/1706.03762',
-    note: 'The transformer paper. Worth reading once you have used LLMs for a while.',
+    href: 'https://arxiv.org/abs/2605.15156',
   },
-  {
-    title: 'A Complete Guide to useEffect',
-    by: 'Dan Abramov',
-    kind: 'Tech article',
-    status: 'done',
-    href: 'https://overreacted.io/a-complete-guide-to-useeffect/',
-  },
-  { title: 'Interstellar', by: 'Christopher Nolan', kind: 'Movie', status: 'done' },
 ]
 
 export const chapters = [
