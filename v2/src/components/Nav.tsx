@@ -1,5 +1,5 @@
 import { m, useScroll, useSpring } from 'motion/react'
-import { chapters } from '@/data'
+import { chapters, profile } from '@/data'
 import { useActiveChapter } from '@/lib/useActiveChapter'
 
 export function Nav() {
@@ -25,6 +25,10 @@ export function Nav() {
           ))}
         </ol>
       </nav>
+      <a href={profile.resume} download="Yograj-Rajput-Resume.pdf" className="nav-resume">
+        <span className="nav-resume-full">Résumé</span>
+        <span className="nav-resume-short">CV</span> <span aria-hidden>↓</span>
+      </a>
     </header>
   )
 }

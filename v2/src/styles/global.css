@@ -202,9 +202,42 @@ em {
   font-variant-numeric: tabular-nums;
 }
 
+.nav nav {
+  margin-left: auto;
+}
+
+.nav-resume {
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  transition:
+    border-color 0.3s,
+    color 0.3s;
+}
+
+.nav-resume:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.nav-resume-short {
+  display: none;
+}
+
 @media (max-width: 640px) {
-  .nav-num {
+  .nav-num,
+  .nav-logo,
+  .nav-resume-full {
     display: none;
+  }
+  .nav-resume-short {
+    display: inline;
+  }
+  .nav-resume {
+    padding-inline: 0.7rem;
+    font-size: 0.78rem;
   }
   .nav ol {
     font-size: 0.78rem;
