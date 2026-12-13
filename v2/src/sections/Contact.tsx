@@ -21,7 +21,8 @@ export function Contact() {
           Résumé ↗
         </a>
       </m.div>
-      <footer>
+      {/* Year comes from build time in the pre-rendered HTML. */}
+      <footer suppressHydrationWarning>
         © {new Date().getFullYear()} {profile.name}. Built with React and Motion.
       </footer>
     </section>

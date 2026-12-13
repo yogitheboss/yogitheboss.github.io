@@ -263,11 +263,12 @@ em {
 .eyebrow {
   color: var(--muted);
   font-size: 0.85rem;
+  font-weight: 400;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
-.hero h1 {
+.hero-title {
   margin-block: 1.5rem 2rem;
   font: 400 clamp(3rem, 9vw, 8rem) / 0.95 var(--serif);
   letter-spacing: -0.02em;

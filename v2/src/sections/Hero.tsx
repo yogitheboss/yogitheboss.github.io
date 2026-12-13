@@ -18,17 +18,17 @@ export function Hero() {
     <section id="top" ref={ref} className="hero">
       <m.div className="pin" initial="hidden" animate="show">
         <m.div className="hero-inner" style={{ opacity, y, scale }}>
-          <m.p className="eyebrow" variants={rise} custom={1}>
+          <m.h1 className="eyebrow" variants={rise} custom={1}>
             {profile.name} · {profile.location}
-          </m.p>
-          <h1>
+          </m.h1>
+          <p className="hero-title">
             <m.span className="line" variants={rise} custom={2}>
               I build interfaces
             </m.span>
             <m.span className="line" variants={rise} custom={3}>
               that <em>is</em> easy to use.
             </m.span>
-          </h1>
+          </p>
           <m.p className="hero-sub" variants={rise} custom={4}>
             {profile.role}. React, TypeScript and Node, end to end.
           </m.p>
